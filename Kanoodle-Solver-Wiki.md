@@ -63,7 +63,61 @@ c) transposing the rotated piece onto one of the four planes of the pyramid
 d) describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
 
 
-## Rotation
+### Rotation
 I defined Rotation as the counter-clockwise turn of a piece on the flat plane, i.e. as though the piece is sitting flat on the table.  Given the honeycomb layout of the Kanoodle board, there are 5 distinct orientations of a piece as you rotate from the root position - the 6th rotation returns you to the starting position.  Therefore, when describing the orientation of a piece on the board, I assume there is a starting default orientation and then assign a value 1-5 to describe the counter clockwise rotation of that layout, keeping the root node in place.
 
 [Insert image of rotation]
+
+### Relative Plane
+Assigning a relative plane solves the problem of rotating along multiple axes.  If we specify that a piece is placed relative to one of the pyramid faces, it implies a roll or pitch of the piece such that it is always sitting parallel to that face.  This will always result in a valid "lean" of the piece, stacking the Atoms in the proper pyramid structure.
+
+### Lean
+The concept of Lean is a binary condition of whether the piece is lying parallel to the base of the pyramid, or if the piece is tilted up parallel to the relative Plane
+
+### Order of Operations
+To place a piece on the board, the following sequence of steps are performed
+
+1. Start with the default starting layout for a given shape and set the location of the root node
+2. Apply Rotation to rotate the shape relative to the root node in the flat/base plane
+3. Apply Lean to tilt the shape up from the flat position to the leaning position, relative to Plane 0 (the front face of the pyramid).
+4. Transpose the shape onto the relative plane
+
+[insert images of example of steps above]
+
+## Brute Forcing a Solution
+The approach I took to brute forcing a solution for a given Kanoodle puzzle prompt is the following logical steps:
+
+1. Build an in-state collection of all possible valid positions for each puzzle piece
+2. Load a game state onto the board
+3. Recursively, place a piece on the board and check for validity. If not a valid placement (out of bounds, or colliding with another piece) remove the piece and try another. If valid, keep the piece there and move to the next color piece and repeat.  If all possible positions of a given color piece have been tried unsuccessfully, bubble up and continue.
+
+Step 1 above is accomplished by looping through..
+- for all color pieces
+ - for all possible root positions
+  - for all possible rotations
+   - for each plane
+    - for both Leaning and Not-Leaning...
+record the absolute position of the resulting location of the piece.
+
+There will certainly be many duplications of the same absolute position for a given color piece, so we only add unique positions to the collection.
+
+Based on this approach, here are the total number of unique valid positions for each color:
+
+Lime 336
+Yellow 480
+Dark Blue 96
+Light Blue 336
+Red 360
+Pink 168
+Green 480
+White 288
+Orange 480
+Peach 240
+Gray 240
+Purple 720
+
+
+
+
+
+
