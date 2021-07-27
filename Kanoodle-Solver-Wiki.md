@@ -20,4 +20,28 @@ And so, Kanoodle for me went from solving a puzzle, to solving an engineering pr
 
 The easiest approach, from a logic standpoint, would be to brute force a solution.  Figure out all the possible ways that a given piece can fit on the board, and iteratively add and remove pieces into valid positions until you have a solution.
 
-In order to test this approach I needed to define a few important things about the construct of the Game - i.e. the Domain model.  What is the Domain Language that I would use to describe the Kanoodle game?  We have a board, puzzle pieces, each piece is a distinct Color and Shape, pieces may be Placed on the board, pieces can Rotate and have a Position on the board.  The board itself would need some kind of coordinate system to define specific points or locations on the board.
+In order to test this approach and attempt to create a "Kanoodle Solver", I would need to define a few important things about the construct of the Game - i.e. the Domain model.  What is the Domain Language that I would use to describe the Kanoodle game?  We have a board, puzzle pieces, each piece is a distinct Color and Shape, pieces may be Placed on the board, pieces can Rotate and have a Position on the board.  The board itself would need some kind of coordinate system to define specific points or locations on the board.  Thinking through this a bit more, I quickly realized that I would eventually end up creating a form of pyramid-coordinate system and an associated algebra for how the molecule/pieces can turn, rotate, and orient in three dimensions, and ultimately develop an algorithm for placing, testing in-bounds fit, detecting collisions until all pieces are on the board.  It would be quite an undertaking - but in my mind, it seemed feasible and likely to take much less time than solving 50 more puzzles by hand.
+
+## A 3D Pyramid Coordinate System
+
+One of the first things that I needed to define was a coordinate system to describe the various points or "locations" on the pyramid.  The most logical system that I could think of is a simple 3-dimension X, Y, Z system.  Assuming the board is always oriented such that you are always looking at a face of the pyramid (as is the case with the Kanoodle board layout), the X axis runs left-to-right, Y axis runs front-to-back, and the Z axis runs from bottom-to-top of the pyramid.
+
+[insert image of coordinate axis system]
+
+Locations are described as [X, Y, Z].  Therefore the lower left corner of the pyramid would be represented as [0, 0, 0], lower right would be [5, 0, 0], the rear base is [0, 5, 0], and the tip of the pyramid is [0, 0, 5]
+
+## Defining Pieces
+Pieces can be thought of as molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  The domain language I used was that Pieces are composed of Nodes.
+
+When we consider how Pieces fit onto the board, we need to acknowledge a few things:
+
+### Piece Shape definition
+In order to place a piece on the board, we need to specify "where" or which location that piece is being placed - however, pieces based on their shape will have four or five distinct locations that they will occupy on the board.  Therefore, the notion of placing a piece on the board will require two things - a) the concept of a Root Position for the piece which will represent the location where the piece is placed, and b) a specification of the location of the other Atoms in the Molecule relative to the Root.
+
+[insert image of root and offset]
+
+When we think about how pieces can rotate and be oriented in different ways for a given root location, we need to define a way to represent that rotation behavior.
+
+If we start with the assumption that a given piece has a default starting Orientation, with a root position and Nodes offset from the root in a pre-defined direction, we can define a system of Rotation based on that default starting position.  In Kanoodle Solver, I defined Rotation as the counter-clockwise turn of a piece on the flat plane, i.e. as though the piece is sitting flat on the table.  Given the honeycomb layout of the Kanoodle board, there are 5 distinct orientations of a piece as you rotate from the root position - the 6th rotation returns you to the starting position.
+
+[Insert image of rotation]
