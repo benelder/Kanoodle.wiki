@@ -158,6 +158,10 @@ The end result of this sequence is how you would achieve the starting position f
 
 ![Kanoodle puzzle game](./img/2021-07-28_16-47-46_638.jpeg)
 
+Each of the steps above can be represented as Coordinate Algebra formulas (which I will dive into more below), and the net result can be described as a final Actual Location of each Node of the piece.  In this example, the actual location would be described as follows:
+
+![Kanoodle puzzle game](./img/final_placement.PNG)
+
 ## Brute Forcing a Solution
 The approach I took to brute forcing a solution for a given Kanoodle puzzle prompt is the following logical steps:
 
