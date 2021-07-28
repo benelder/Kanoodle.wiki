@@ -164,6 +164,37 @@ Each of the steps above can be represented as Coordinate Algebra formulas (which
 
 ![Kanoodle puzzle game](./img/final_placement.PNG)
 
+
+## Honeycomb Pyramid Coordinate Algebra
+
+## Rotation Algebra
+
+https://github.com/benelder/Kanoodle/blob/803aba22ba9a010a7a920db6cf25f9ed3a6bc813/Kanoodle.Core/Piece.cs#L126
+```csharp
+private Location Rotate(Location location) 
+{
+     if (Rotation == 0)
+         return location;
+
+     if (Rotation == 1)
+         return new Location { A = -location.B, B = location.A + location.B, G = location.G };
+
+     if (Rotation == 2)
+         return new Location { A = -(location.A + location.B + location.G), B = location.A, G = location.G };
+
+     if (Rotation == 3)
+         return new Location { A = -location.A, B = -(location.B + location.G), G = location.G };
+
+     if (Rotation == 4)
+         return new Location { A = location.B, B = -(location.A + location.B + location.G), G = location.G };
+
+     if (Rotation == 5)
+         return new Location { A = location.A + location.B, B = -(location.A + location.G), G = location.G };
+
+     throw new Exception("invalid GRotation");
+}
+```
+
 ## Brute Forcing a Solution
 The approach I took to brute forcing a solution for a given Kanoodle puzzle prompt is the following logical steps:
 
