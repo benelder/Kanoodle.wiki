@@ -14,7 +14,7 @@ In Kanoodle, there are three types of puzzle games to choose from:
 
 In June of 2020 my son Will  received the Kanoodle Extreme version game as a birthday gift.  We love playing games as a family, and Will especially like fast paced interactive games that we can all play together.  He tinkered with the Kanoodle puzzles for a few days, but seemed to quickly lose interest as the puzzles became more difficult (and frustrating), and probably due to the individual nature of the game.  The pieces and board sat on our kitchen table for days, unused, and at some point over the summer I decided to start at the very beginning of the puzzle book and work my way through the increasingly difficult 2D puzzles during my morning coffee at the breakfast table. Mind you, this was the pandemic, and I no longer had a commute or plane flight to get to the office, so the morning commute hours offered me the time to become consumed in the puzzles before I started (and admittedly, sometimes during) the work day.
 
-![Kanoodle puzzle game](../img/2021-07-27_15-12-22_912.jpeg)
+![Kanoodle puzzle game](./img/2021-07-27_15-12-22_912.jpeg)
 
 After a few weeks, I had successfully completed ALL of the 2D and sliding 2D puzzles and, with some trepidation, I proceeded on to the 3D pyramid puzzles.  I worked my way through puzzles 1-10 probably in a single morning - fitting only two or three pieces was very easy.  Levels 11-20 became a bit harder as you need to consider more alternatives for how certain pieces can fit, and you begin to realize that some pieces, like light green, dark blue, are more restrictive in the possible ways to fit them on the board, and therefore can help provide a clue if you can figure out how they should be placed first.  Progressing into the 20s and 30s things got much more challenging, and I was finding that it would take me 15-20m to solve one puzzle.  By the time I hit the mid 40s, I was failing to solve the puzzles during my morning's coffee, and would have to leave the partially solved puzzle on the table and obsess over it until the next day, or lunch break.
 
@@ -28,7 +28,7 @@ The easiest approach, from a logic standpoint, would be to brute force a solutio
 
 In order to test this approach and attempt to create a "Kanoodle Solver", I would need to define a few important things about the construct of the Game - i.e. the Domain model.  What is the Domain Language that I would use to describe the Kanoodle game?  We have a board, puzzle pieces, each piece is a distinct Color and Shape, pieces may be Placed on the board, pieces can Rotate and have a Position on the board.  The board itself would need some kind of coordinate system to define specific points or locations on the board.  Thinking through this a bit more, I quickly realized that I would eventually end up creating a form of pyramid-coordinate system and an associated algebra for how the molecule/pieces can turn, rotate, and orient in three dimensions, and ultimately develop an algorithm for placing, testing in-bounds fit, detecting collisions until all pieces are on the board.  It would be quite an undertaking - but in my mind, it seemed feasible and likely to take much less time than solving 50 more puzzles by hand.
 
-![Kanoodle puzzle game](../img/2021-07-27_15-17-39_371.jpeg)
+![Kanoodle puzzle game](./img/2021-07-27_15-17-39_371.jpeg)
 
 ## A 3D Pyramid Coordinate System
 
@@ -38,7 +38,7 @@ One of the first things that I needed to define was a coordinate system to descr
 
 Locations are described as [X, Y, Z].  Therefore the lower left corner of the pyramid would be represented as [0, 0, 0], lower right would be [5, 0, 0], the rear base is [0, 5, 0], and the tip of the pyramid is [0, 0, 5]
 
-![Kanoodle puzzle game](../img/coordinates.png)
+![Kanoodle puzzle game](./img/coordinates.png)
 
 ## Defining Pieces
 Pieces can be thought of as molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  The domain language I used was that Pieces are composed of Nodes.
