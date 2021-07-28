@@ -115,6 +115,8 @@ I defined Rotation as the counter-clockwise turn of a piece on the flat plane, i
 ![Kanoodle puzzle game](./img/2021-07-27_15-13-55_942.jpeg)
 ![Kanoodle puzzle game](./img/2021-07-27_15-13-59_778.jpeg)
 
+The five images above depict the five rotation positions of the Gray piece, the sixth rotation returning the piece to the original position.
+
 ### Relative Plane
 Assigning a relative plane solves the problem of rotating along multiple axes.  If we specify that a piece is placed relative to one of the pyramid faces, it implies a roll or pitch of the piece such that it is always sitting parallel to that face.  This will always result in a valid "lean" of the piece, stacking the Atoms in the proper pyramid structure.
 
