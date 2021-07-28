@@ -2,6 +2,8 @@
 
 Kanoodle is a fun portable puzzle game that consists of 12 unique puzzle pieces (or molecules) that may be arranged in a 2D (like a table-top puzzle) or 3D (pyramid) fashion to solve over 300 puzzles provided in the Kanoodle instruction book.  The pieces and puzzle booklet store conveniently in a plastic box, that also serves as the board for laying out puzzles, making it a great game for traveling and playing on-the-go.
 
+![Kanoodle puzzle game](/img/2021-07-27_15-12-01_061.jpeg)
+
 In Kanoodle, there are three types of puzzle games to choose from:
 
 1. "Sliding" 2D puzzles, which prescribe 5 specific pieces that must be laid out to fill a small 2D space and then incrementally gets harder by adding one piece to the mix and sliding the board out to reveal a slightly larger space to solve.  Each puzzle progresses to 9 total pieces.
