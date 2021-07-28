@@ -87,15 +87,33 @@ Which logically made sense! The reason point #1 above is true is because flat pi
 Therefore, I decided to redefine the model for piece positioning in terms of 
 
 a) A default orientation of a given color piece, which is defined by a root node and a pre-defined layout of nodes offset from the root to define Shape
-b) a concept of Rotation along a single planar dimension (i.e. flat rotation) to define different possible orientations of the starting position.  In the Rool/Pitch/Yaw paradigm, the type of rotation I am describing is Yaw
-c) transposing the rotated piece onto one of the four planes of the pyramid
-d) describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
+b) Placement of the root node onto a location on the board defined by the coordinate system
+c) A concept of Rotation along a single planar dimension (i.e. flat rotation) to define different possible orientations of the starting position.  In the Rool/Pitch/Yaw paradigm, the type of rotation I am describing is Yaw
+d) Transposing the rotated piece onto one of the four planes of the pyramid
+e) Describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
 
+### Piece Placement
+Placing a piece on the board is simply the concept of defining where the root node of a given piece resides.
+
+![Kanoodle puzzle game](./img/actual.PNG)
+
+In the image above, the Yellow piece has been positioned with the root node sitting at [1,0,0].  Therefore, the location of each node in the Yellow piece can be calculated using some simple coordinate algebra.
+
+```
+[Actual Node Position] = [Root Node Position] + [Node offset from Root]
+``` 
+
+You can see the calculated actual positions in the example above.
 
 ### Rotation
 I defined Rotation as the counter-clockwise turn of a piece on the flat plane, i.e. as though the piece is sitting flat on the table.  Given the honeycomb layout of the Kanoodle board, there are 5 distinct orientations of a piece as you rotate from the root position - the 6th rotation returns you to the starting position.  Therefore, when describing the orientation of a piece on the board, I assume there is a starting default orientation and then assign a value 1-5 to describe the counter clockwise rotation of that layout, keeping the root node in place.
 
-[Insert image of rotation]
+![Kanoodle puzzle game](./img/2021-07-27_15-13-07_652.jpeg)
+![Kanoodle puzzle game](./img/2021-07-27_15-13-40_658.jpeg)
+![Kanoodle puzzle game](./img/2021-07-27_15-13-45_846.jpeg)
+![Kanoodle puzzle game](./img/2021-07-27_15-13-50_079.jpeg)
+![Kanoodle puzzle game](./img/2021-07-27_15-13-55_942.jpeg)
+![Kanoodle puzzle game](./img/2021-07-27_15-13-59_778.jpeg)
 
 ### Relative Plane
 Assigning a relative plane solves the problem of rotating along multiple axes.  If we specify that a piece is placed relative to one of the pyramid faces, it implies a roll or pitch of the piece such that it is always sitting parallel to that face.  This will always result in a valid "lean" of the piece, stacking the Atoms in the proper pyramid structure.
