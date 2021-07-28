@@ -38,7 +38,7 @@ One of the first things that I needed to define was a coordinate system to descr
 
 Locations are described as [X, Y, Z].  Therefore the lower left corner of the pyramid would be represented as [0, 0, 0], lower right would be [5, 0, 0], the rear base is [0, 5, 0], and the tip of the pyramid is [0, 0, 5]
 
-![Kanoodle puzzle game](../img/coordinates.jpeg)
+![Kanoodle puzzle game](../img/coordinates.png)
 
 ## Defining Pieces
 Pieces can be thought of as molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  The domain language I used was that Pieces are composed of Nodes.
