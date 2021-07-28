@@ -131,7 +131,32 @@ To place a piece on the board, the following sequence of steps are performed
 3. Apply Lean to tilt the shape up from the flat position to the leaning position, relative to Plane 0 (the front face of the pyramid).
 4. Transpose the shape onto the relative plane
 
-[insert images of example of steps above]
+The following example help bring these steps to life. In this example we will assume the following:
+
+1. We are starting with the default layout of the Red piece
+2. We will rotate to position 2
+3. We are assuming `Lean == true`
+4. We will transpose to Plane 2 (Left face)
+
+![Kanoodle puzzle game](./img/2021-07-27_15-16-31_357.jpeg)
+
+In this first image (above) you can see how the Red piece is initially placed with the root node at location [4,1,0] in our coordinate system.  Notice that the piece itself extends out of bounds, off of the board.  This is ok for the initial placement, and is even necessary to achieve some valid positions after the following steps are applied.
+
+![Kanoodle puzzle game](./img/2021-07-27_15-16-37_601.jpeg)
+
+In this second figure, we've rotated the starting position 2 steps - again, rotations are counter-clockwise.
+
+![Kanoodle puzzle game](./img/2021-07-27_15-16-47_747.jpeg)
+
+The next step is to lean the piece. Lean is always performed relative to the X axis or parallel to the front face of the pyramid.  In the image above, I've used the Gray piece to hold the leaning Red piece in valid position.
+
+![Kanoodle puzzle game](./img/2021-07-27_15-16-58_332.jpeg)
+
+And, in the final step, we transpose the leaned piece onto the desired plane.  In this example we are transposing onto plane number 2, the left face of the pyramid.
+
+The end result of this sequence is how you would achieve the starting position for the Red piece in Puzzle #82 in the Kanoodle instruction book.
+
+![Kanoodle puzzle game](./img/2021-07-28_16-47-46_638.jpeg)
 
 ## Brute Forcing a Solution
 The approach I took to brute forcing a solution for a given Kanoodle puzzle prompt is the following logical steps:
@@ -153,17 +178,29 @@ There will certainly be many duplications of the same absolute position for a gi
 Based on this approach, here are the total number of unique valid positions for each color:
 
 Lime 336
+
 Yellow 480
+
 Dark Blue 96
+
 Light Blue 336
+
 Red 360
+
 Pink 168
+
 Green 480
+
 White 288
+
 Orange 480
+
 Peach 240
+
 Gray 240
+
 Purple 720
+
 
 
 
