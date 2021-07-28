@@ -120,6 +120,8 @@ The five images above depict the five rotation positions of the Gray piece, the 
 ### Relative Plane
 Assigning a relative plane solves the problem of rotating along multiple axes.  If we specify that a piece is placed relative to one of the pyramid faces, it implies a roll or pitch of the piece such that it is always sitting parallel to that face.  This will always result in a valid "lean" of the piece, stacking the Atoms in the proper pyramid structure.
 
+![Kanoodle puzzle game](./img/planes.PNG)
+
 ### Lean
 The concept of Lean is a binary condition of whether the piece is lying parallel to the base of the pyramid, or if the piece is tilted up parallel to the relative Plane.  Lean is always performed relative to the X axis, which should align the piece parallel to the front face of the pyramid. If `Lean == true`, then the piece is rotated by keeping the root node and any other nodes on the same row in place and rotating the remaining pieces up to a parallel alignment with the face of the pyramid.
 
