@@ -38,7 +38,7 @@ One of the first things that I needed to define was a coordinate system to descr
 
 Locations are described as [X, Y, Z].  Therefore the lower left corner of the pyramid would be represented as [0, 0, 0], lower right would be [5, 0, 0], the rear base is [0, 5, 0], and the tip of the pyramid is [0, 0, 5]
 
-![Kanoodle puzzle game](./img/coordinates.png)
+![Kanoodle puzzle game](./img/coordinates.PNG)
 
 ## Defining Pieces
 Pieces can be thought of as molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  The domain language I used was that Pieces are composed of Nodes.
@@ -48,11 +48,13 @@ When we consider how Pieces fit onto the board, we need to acknowledge a few thi
 ### Piece Shape definition
 In order to place a piece on the board, we need to specify "where" or which location that piece is being placed - however, pieces based on their shape will have four or five distinct locations that they will occupy on the board.  Therefore, the notion of placing a piece on the board will require two things - a) the concept of a Root Position for the piece which will represent the location where the piece is placed, and b) a specification of the location of the other Atoms in the Molecule relative to the Root.
 
-[insert image of root and offset]
+![Kanoodle puzzle game](./img/offset.PNG)
 
 When we think about how pieces can rotate and be oriented in different ways for a given root location, we need to define a way to represent that rotation behavior.
 
 If we start with the assumption that a given piece has a default starting Orientation, with a root position and Nodes offset from the root in a pre-defined direction, we can define a system of Rotation based on that default starting position.  Wrapping my head around how rotation occurs in a 3D honeycomb system proved to be much harder than I expected.  My first approach was to think about rotation occurring on each of the three axes - just like how we describe rotation of an airplane in terms of X, Y, and Z as pitch, roll, and yaw.  Unfortunately, in the honeycomb/pyramid paradigm this construct doesn't work well, because the concepts of pitch and roll start to break down.  It even becomes more complex when you consider how a piece could rotate across two or more axes at the same time - e.g. if I begin with a piece laying flat, and pitch it up slightly, and roll it over another axis - is that even a valid position?  The answer turned out to be No - under the three-axes of rotation model, there are orientations you could arrive at that are not valid placements on the game board.
+
+[insert image of valid and invalid rotations]
 
 This required me to go back to the drawing board to redefine a new model for how pieces may rotate for orientation on the board.  I blocked out of my mind any notion of axes of rotation, and tried to look at the problem from a clean slate.  How is it that there are some valid rotations, and some invalid?
 
