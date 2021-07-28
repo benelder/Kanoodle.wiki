@@ -86,11 +86,11 @@ Which logically made sense! The reason point #1 above is true is because flat pi
 
 Therefore, I decided to redefine the model for piece positioning in terms of 
 
-a) A default orientation of a given color piece, which is defined by a root node and a pre-defined layout of nodes offset from the root to define Shape
-b) Placement of the root node onto a location on the board defined by the coordinate system
-c) A concept of Rotation along a single planar dimension (i.e. flat rotation) to define different possible orientations of the starting position.  In the Rool/Pitch/Yaw paradigm, the type of rotation I am describing is Yaw
-d) Transposing the rotated piece onto one of the four planes of the pyramid
-e) Describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
+1. A default orientation of a given color piece, which is defined by a root node and a pre-defined layout of nodes offset from the root to define Shape
+2. Placement of the root node onto a location on the board defined by the coordinate system
+3. A concept of Rotation along a single planar dimension (i.e. flat rotation) to define different possible orientations of the starting position.  In the Rool/Pitch/Yaw paradigm, the type of rotation I am describing is Yaw
+4. Transposing the rotated piece onto one of the four planes of the pyramid
+5. Describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
 
 ### Piece Placement
 Placing a piece on the board is simply the concept of defining where the root node of a given piece resides.
