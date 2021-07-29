@@ -158,7 +158,7 @@ The next step is to lean the piece. Lean is always performed relative to the X a
 
 ![Kanoodle puzzle game](./img/2021-07-27_15-16-58_332.jpeg)
 
-And, in the final step, we transpose the leaned piece onto the desired plane.  In this example we are transposing onto plane number 2, the left face of the pyramid.
+And, in the final step, we transpose the leaned piece onto the desired plane.  In this example we are transposing onto plane number 1, the left face of the pyramid. The result of this transpose step is the same as if you rotated the entire board 1/3rd of a full rotation counter-clockwise.  
 
 The end result of this sequence is how you would achieve the starting position for the Red piece in Puzzle #82 in the Kanoodle instruction book.
 
