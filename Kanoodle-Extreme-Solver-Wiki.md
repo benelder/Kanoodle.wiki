@@ -1,18 +1,18 @@
-# Welcome to the Kanoodle wiki!
+# Welcome to the Kanoodle Extreme Solver wiki!
 
-Kanoodle is a fun portable puzzle game that consists of 12 unique puzzle pieces (or molecules) that may be arranged in a 2D (like a table-top puzzle) or 3D (pyramid) fashion to solve over 300 puzzles provided in the Kanoodle instruction book.  The pieces and puzzle booklet store conveniently in a plastic box, that also serves as the board for laying out puzzles, making it a great game for traveling and playing on-the-go.
+Kanoodle Extreme, cousin to the original Kanoodle and Kanoodle Genius releases, is a fun portable puzzle game that consists of 12 unique puzzle pieces (or molecules) that may be arranged in a 2D (like a table-top puzzle) or 3D (pyramid) fashion to solve over 300 puzzles provided in the Kanoodle instruction book.  The pieces and puzzle booklet store conveniently in a plastic box, that also serves as the board for laying out puzzles, making it a great game for traveling and playing on-the-go.
 
 ![Kanoodle puzzle game](./img/2021-07-27_15-12-01_061.jpeg)
 
-In Kanoodle, there are three types of puzzle games to choose from:
+[insert image of sliding and 2d games?]
+
+In Kanoodle Extreme, there are three types of puzzle games to choose from:
 
 1. "Sliding" 2D puzzles, which prescribe 5 specific pieces that must be laid out to fill a small 2D space and then incrementally gets harder by adding one piece to the mix and sliding the board out to reveal a slightly larger space to solve.  Each puzzle progresses to 9 total pieces.
 2. 2D puzzles, where a full 12-piece board is prompted with a few starting pieces in place, and you must complete the puzzle by placing the remaining pieces to fill the board.  Games get progressively harder with fewer prompting pieces in place to begin more advanced games.
 3. 3D puzzles, where all 12 pieces are used to build a 6x6x6 pyramid.  Games get progressively harder, with beginner games (level 1) starting with 10 pieces in place, and you must solve the remaining 2 - all the way to level 100 where you may be prompted with 2 pieces in place, and you must successfully place the remaining 10 to complete the pyramid.  3D puzzles are much more difficult, relative to the 2D, because each piece must be oriented in 3 dimensions to interlock with other pieces on different levels of the pyramid.
 
-
-
-In June of 2020 my son Will  received the Kanoodle Extreme version game as a birthday gift.  We love playing games as a family, and Will especially like fast paced interactive games that we can all play together.  He tinkered with the Kanoodle puzzles for a few days, but seemed to quickly lose interest as the puzzles became more difficult (and frustrating), and probably due to the individual nature of the game.  The pieces and board sat on our kitchen table for days, unused, and at some point over the summer I decided to start at the very beginning of the puzzle book and work my way through the increasingly difficult 2D puzzles during my morning coffee at the breakfast table. Mind you, this was the pandemic, and I no longer had a commute or plane flight to get to the office, so the morning commute hours offered me the time to become consumed in the puzzles before I started (and admittedly, sometimes during) the work day.
+In June of 2020 my son Will  received Kanoodle Extreme as a birthday gift.  We love playing games as a family, and Will especially likes fast paced interactive games that we can all play together.  He tinkered with the Kanoodle puzzles for a few days, but seemed to quickly lose interest as the puzzles became more difficult (and frustrating), and probably due to the individual nature of the game.  The pieces and board sat on our kitchen table for days, unused, and at some point over the summer I decided, rather than spend my breakfast time thumbing through news and social media on my phone, I would start at the very beginning of the puzzle book and work my way through the increasingly difficult 2D puzzles. Mind you, this was during the peak of the pandemic, and I was working fully remote, so what would normally be the morning commute hours offered me the time to become consumed in the puzzles before I started (and admittedly, sometimes during) the work day.
 
 ![Kanoodle puzzle game](./img/2021-07-27_15-12-22_912.jpeg)
 
@@ -177,21 +177,21 @@ private Location Rotate(Location location)
          return location;
 
      if (Rotation == 1)
-         return new Location { A = -location.B, B = location.A + location.B, G = location.G };
+         return new Location { X = -location.Y, Y = location.X + location.Y, Z = location.Z };
 
      if (Rotation == 2)
-         return new Location { A = -(location.A + location.B + location.G), B = location.A, G = location.G };
+         return new Location { X = -(location.X + location.Y + location.Z), Y = location.X, Z = location.Z };
 
      if (Rotation == 3)
-         return new Location { A = -location.A, B = -(location.B + location.G), G = location.G };
+         return new Location { X = -location.X, Y = -(location.Y + location.Z), Z = location.Z };
 
      if (Rotation == 4)
-         return new Location { A = location.B, B = -(location.A + location.B + location.G), G = location.G };
+         return new Location { X = location.Y, Y = -(location.X + location.Y + location.Z), Z = location.Z };
 
      if (Rotation == 5)
-         return new Location { A = location.A + location.B, B = -(location.A + location.G), G = location.G };
+         return new Location { X = location.X + location.Y, Y = -(location.X + location.Z), Z = location.Z };
 
-     throw new Exception("invalid GRotation");
+     throw new Exception("invalid Rotation");
 }
 ```
 
