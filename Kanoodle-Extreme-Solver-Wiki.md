@@ -12,6 +12,8 @@ In Kanoodle Extreme, there are three types of puzzle games to choose from:
 2. 2D puzzles, where a full 12-piece board is prompted with a few starting pieces in place, and you must complete the puzzle by placing the remaining pieces to fill the board.  Games get progressively harder with fewer prompting pieces in place to begin more advanced games.
 3. 3D puzzles, where all 12 pieces are used to build a 6x6x6 pyramid.  Games get progressively harder, with beginner games (level 1) starting with 10 pieces in place, and you must solve the remaining 2 - all the way to level 100 where you may be prompted with 2 pieces in place, and you must successfully place the remaining 10 to complete the pyramid.  3D puzzles are much more difficult, relative to the 2D, because each piece must be oriented in 3 dimensions to interlock with other pieces on different levels of the pyramid.
 
+## Background on why I undertook this project
+
 In June of 2020 my son Will  received Kanoodle Extreme as a birthday gift.  We love playing games as a family, and Will especially likes fast paced interactive games that we can all play together.  He tinkered with the Kanoodle puzzles for a few days, but seemed to quickly lose interest as the puzzles became more difficult (and frustrating), and probably due to the individual nature of the game.  The pieces and board sat on our kitchen table for days, unused, and at some point over the summer I decided, rather than spend my breakfast time thumbing through news and social media on my phone, I would start at the very beginning of the puzzle book and work my way through the increasingly difficult 2D puzzles. Mind you, this was during the peak of the pandemic, and I was working fully remote, so what would normally be the morning commute hours offered me the time to become consumed in the puzzles before I started (and admittedly, sometimes during) the work day.
 
 ![Kanoodle puzzle game](./img/2021-07-27_15-12-22_912.jpeg)
@@ -49,6 +51,8 @@ When we consider how Pieces fit onto the board, we need to acknowledge a few thi
 In order to place a piece on the board, we need to specify "where" or which location that piece is being placed - however, pieces based on their shape will have four or five distinct locations that they will occupy on the board.  Therefore, the notion of placing a piece on the board will require two things - a) the concept of a Root Position for the piece which will represent the location where the piece is placed, and b) a specification of the location of the other Atoms in the Molecule relative to the Root.
 
 ![Kanoodle puzzle game](./img/offset.PNG)
+
+### Piece rotation and orientation
 
 When we think about how pieces can rotate and be oriented in different ways for a given root location, we need to define a way to represent that rotation behavior.
 
@@ -92,7 +96,7 @@ Therefore, I decided to redefine the model for piece positioning in terms of
 4. Transposing the rotated piece onto one of the four planes of the pyramid
 5. Describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
 
-### Piece Placement
+## A System for Piece Placement
 Placing a piece on the board is simply the concept of defining where the root node of a given piece resides.
 
 ![Kanoodle puzzle game](./img/actual.PNG)
@@ -165,11 +169,11 @@ Each of the steps above can be represented as Coordinate Algebra formulas (which
 ![Kanoodle puzzle game](./img/final_placement.PNG)
 
 
-## Honeycomb Pyramid Coordinate Algebra
+## Codifying the Placement System - Honeycomb Pyramid Coordinate Algebra
 
 The following functions are part of the `Piece.cs` class. Check here for the latest code - https://github.com/benelder/Kanoodle/blob/master/Kanoodle.Core/Piece.cs
 
-## Rotation Algebra
+### Rotation Algebra
 Rotating a piece in the flat X-Y plane assumes you start with the default piece orientation, which is equivalent to `Rotation == 0`.  The algebra for calculating the net effect on a given Node of rotating to a value of 0-5 is as follows:
 
 
