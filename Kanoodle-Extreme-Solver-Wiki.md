@@ -1,10 +1,8 @@
 # Welcome to the Kanoodle Extreme Solver wiki!
 
-Kanoodle Extreme, cousin to the original Kanoodle and Kanoodle Genius releases, is a fun portable puzzle game that consists of 12 unique puzzle pieces (or molecules) that may be arranged in a 2D (like a table-top puzzle) or 3D (pyramid) fashion to solve over 300 puzzles provided in the Kanoodle instruction book.  The pieces and puzzle booklet store conveniently in a plastic box, that also serves as the board for laying out puzzles, making it a great game for traveling and playing on-the-go.
+Kanoodle Extreme, cousin to the original Kanoodle and Kanoodle Genius releases, is a fun portable puzzle game that consists of 12 unique puzzle pieces (or molecules) that may be arranged in a 2D or 3D fashion to solve over 300 puzzles provided in the Kanoodle instruction book.  The pieces and puzzle booklet store conveniently in a plastic box, that also serves as the board for laying out puzzles, making it a great game for traveling and playing on-the-go.
 
-![Kanoodle puzzle game](./img/2021-07-27_15-12-01_061.jpeg)
-
-[insert image of sliding and 2d games?]
+![3D puzzle game](./img/2021-07-27_15-12-01_061.jpeg)
 
 In Kanoodle Extreme, there are three types of puzzle games to choose from:
 
@@ -12,23 +10,31 @@ In Kanoodle Extreme, there are three types of puzzle games to choose from:
 2. 2D puzzles, where a full 12-piece board is prompted with a few starting pieces in place, and you must complete the puzzle by placing the remaining pieces to fill the board.  Games get progressively harder with fewer prompting pieces in place to begin more advanced games.
 3. 3D puzzles, where all 12 pieces are used to build a 6x6x6 pyramid.  Games get progressively harder, with beginner games (level 1) starting with 10 pieces in place, and you must solve the remaining 2 - all the way to level 100 where you may be prompted with 2 pieces in place, and you must successfully place the remaining 10 to complete the pyramid.  3D puzzles are much more difficult, relative to the 2D, because each piece must be oriented in 3 dimensions to interlock with other pieces on different levels of the pyramid.
 
+![Sliding 2D Game](./img/2021-07-29_16-37-32_833.jpeg)
+
+![2D Game](./img/2021-07-29_16-38-31_875.jpeg)
+
 ## Background on why I undertook this project
 
-In June of 2020 my son Will  received Kanoodle Extreme as a birthday gift.  We love playing games as a family, and Will especially likes fast paced interactive games that we can all play together.  He tinkered with the Kanoodle puzzles for a few days, but seemed to quickly lose interest as the puzzles became more difficult (and frustrating), and probably due to the individual nature of the game.  The pieces and board sat on our kitchen table for days, unused, and at some point over the summer I decided, rather than spend my breakfast time thumbing through news and social media on my phone, I would start at the very beginning of the puzzle book and work my way through the increasingly difficult 2D puzzles. Mind you, this was during the peak of the pandemic, and I was working fully remote, so what would normally be the morning commute hours offered me the time to become consumed in the puzzles before I started (and admittedly, sometimes during) the work day.
+In June of 2020 my son Will received Kanoodle Extreme as a birthday gift.  We love playing games as a family, and Will especially likes fast paced interactive games that we can all play together.  He tinkered with the Kanoodle puzzles for a few days, but seemed to quickly lose interest as the puzzles became increasingly difficult (and frustrating), and probably due to the individual nature of the game.  The pieces and board sat on our kitchen table for days, unused, and at some point over the summer I decided, rather than spend my breakfast time thumbing through news and social media on my phone, I would start at the very beginning of the puzzle book and work my way through the increasingly difficult 2D puzzles. Mind you, this was during the peak of the pandemic, and I was working fully remote, so what would normally be the morning commute hours offered me the time to become consumed in the puzzles before I started (and admittedly, sometimes during) the work day.
 
 ![Kanoodle puzzle game](./img/2021-07-27_15-12-22_912.jpeg)
 
-After a few weeks, I had successfully completed ALL of the 2D and sliding 2D puzzles and, with some trepidation, I proceeded on to the 3D pyramid puzzles.  I worked my way through puzzles 1-10 probably in a single morning - fitting only two or three pieces was very easy.  Levels 11-20 became a bit harder as you need to consider more alternatives for how certain pieces can fit, and you begin to realize that some pieces, like light green, dark blue, are more restrictive in the possible ways to fit them on the board, and therefore can help provide a clue if you can figure out how they should be placed first.  Progressing into the 20s and 30s things got much more challenging, and I was finding that it would take me 15-20m to solve one puzzle.  By the time I hit the mid 40s, I was failing to solve the puzzles during my morning's coffee, and would have to leave the partially solved puzzle on the table and obsess over it until the next day, or lunch break.
+After a few weeks, I had successfully completed _ALL_ of the 2D and sliding 2D puzzles.  With some trepidation, I decided to proceed on to the 3D pyramid puzzles.  I worked my way through 3D puzzles 1-10 probably in a single morning. At these early levels, the majority of the pyramid is built for you and you must place the remaining two or three pieces to complete the puzzle.  Levels 11-20 became a bit more difficult as you have four or five pieces to place in order to complete the pyramid, which means the combination of possible piece arrangements is growing.  Progressing into the 20s and 30s things got much more challenging, and I was finding that it would take me 15-20m to solve one puzzle.  By the time I hit the mid 40s levels, I was failing to solve the puzzles during breakfast in the morning, and would have to leave the partially solved puzzle on the table and obsess over it until my lunch break, or breakfast the next day.
 
-Eventually, I realized that the time it was taking me to solve each individual puzzle in the 45-50 range was becoming unsustainable - and knowing my own obsessive personality, this would become a huge time sink and unhealthy added stressor, if I were committed to finishing the remaining 50 3D puzzles.  Coming to terms with this means I know enough about myself to know when it's the right time to put something down - but what I also know about my self is that I wouldn't be able to do so, until all of the puzzles were solved.  And that's when the engineer inside kicked in - I needed to solve all the puzzles... at once.  IF I could find a way to solve the "meta" puzzle, I then would have the solution to every one of the remaining 50 puzzles in the Kanoodle book, plus ANY possible puzzle prompt that could be devised even beyond the 100 published puzzle prompts.
+I had successfully solved about half of the 100 3D puzzle prompts provided in the game booklet.  However, I realized that the time it was taking me to solve each individual puzzle in the 45-50 range was becoming unsustainable - and knowing my own obsessive personality, this would become a huge time sink and unhealthy added source of stress if I were committed to finishing the remaining 50 3D puzzles.  I know myself well enough to admit that when I set my mind to a challenge, I will obsess over it until it is complete.  This unfinished set of puzzles unfortunately was going to take much more time than I had available - and that assumes I would even be able to work out the solutions to some of the most complex levels.  And that's when the engineer inside kicked in - **I needed to solve all the puzzles... _at the same time_**.  _IF_ I could find a way to solve the **"meta" puzzle**, I then would have the solution to every one of the remaining 50 puzzles in the Kanoodle book, plus ANY possible puzzle prompt that could be devised even beyond the 100 provided prompts.
 
 And so, Kanoodle for me went from solving a puzzle, to solving an engineering problem.
 
 ## How do you automate solving a 3D puzzle?  
 
-The easiest approach, from a logic standpoint, would be to brute force a solution.  Figure out all the possible ways that a given piece can fit on the board, and iteratively add and remove pieces into valid positions until you have a solution.
+How do you take the first steps toward writing an algorithm to solve ALL the puzzles?  The easiest approach, I figured, would be to brute-force a solution.  Figure out all the possible ways that a given piece can fit on the board, and iteratively add and remove pieces into valid positions until you have a working solution.
 
-In order to test this approach and attempt to create a "Kanoodle Solver", I would need to define a few important things about the construct of the Game - i.e. the Domain model.  What is the Domain Language that I would use to describe the Kanoodle game?  We have a board, puzzle pieces, each piece is a distinct Color and Shape, pieces may be Placed on the board, pieces can Rotate and have a Position on the board.  The board itself would need some kind of coordinate system to define specific points or locations on the board.  Thinking through this a bit more, I quickly realized that I would eventually end up creating a form of pyramid-coordinate system and an associated algebra for how the molecule/pieces can turn, rotate, and orient in three dimensions, and ultimately develop an algorithm for placing, testing in-bounds fit, detecting collisions until all pieces are on the board.  It would be quite an undertaking - but in my mind, it seemed feasible and likely to take much less time than solving 50 more puzzles by hand.
+In order to test this approach and attempt to create a "Kanoodle Solver", I would need to define a few important things about the construct of the Game - i.e. the Domain Model.  
+
+What is the Domain Language that I would use to describe the Kanoodle game?  We have a `Board`, puzzle `Pieces`, each piece is a distinct `Color` and `Shape`.  Pieces may be `Placed()` on the board and can `Rotate()` and have a `Position` on the board.  What does the concept of Position even mean?  The board itself would need some kind of **coordinate system** to define specific points or locations on the board.  Thinking through this a bit more, I quickly realized that I would eventually end up creating a form of pyramid-coordinate system and an associated algebra for how the puzzle pieces can turn, rotate, and orient in three dimensions, and ultimately develop an algorithm for placing, testing `IsInBounds()` fit, `DetectCollisions()` until all pieces are on the board.  It would be quite an undertaking - but in my mind, it seemed feasible and likely (hopefully) to take much less time than solving 50 more puzzles by hand.
+
+And so, the quest to solve _the meta puzzle_ began...
 
 ![Kanoodle puzzle game](./img/2021-07-27_15-17-39_371.jpeg)
 
@@ -43,20 +49,28 @@ Locations are described as [X, Y, Z].  Therefore the lower left corner of the py
 ![Kanoodle puzzle game](./img/coordinates2.PNG)
 
 ## Defining Pieces
-Pieces can be thought of as molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  The domain language I used was that Pieces are composed of Nodes.
+Pieces can be thought of as molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  In the domain language I used, I refer to these molecules as `Pieces` which are composed of `Nodes`.
 
-When we consider how Pieces fit onto the board, we need to acknowledge a few things:
+When we consider how Pieces fit onto the board, we need to define a few things:
 
 ### Piece Shape definition
-In order to place a piece on the board, we need to specify "where" or which location that piece is being placed - however, pieces based on their shape will have four or five distinct locations that they will occupy on the board.  Therefore, the notion of placing a piece on the board will require two things - a) the concept of a Root Position for the piece which will represent the location where the piece is placed, and b) a specification of the location of the other Atoms in the Molecule relative to the Root.
+In order to place a piece on the board, we need to specify "where" or which location that piece is being placed. Pieces however each have a unique shape, some with four nodes and others with five.  In order to describe the placement or location of a piece on the board, you need to describe the location of each of the nodes.  The simplest way that I could devise for achieving this programmatically, was to use two concepts to define the position of a piece:
+
+1. the concept of a `RootPosition` for the piece which will represent the location where the piece is placed, and 
+2. a description of the location of the piece's Nodes relative to the Root, which I call the Node's `Offset`.
 
 ![Kanoodle puzzle game](./img/offset.PNG)
 
 ### Piece rotation and orientation
 
-When we think about how pieces can rotate and be oriented in different ways for a given root location, we need to define a way to represent that rotation behavior.
+When we think about how pieces can rotate and be oriented in different ways, we need to define a way to represent that rotation behavior.
 
-If we start with the assumption that a given piece has a default starting Orientation, with a root position and Nodes offset from the root in a pre-defined direction, we can define a system of Rotation based on that default starting position.  Wrapping my head around how rotation occurs in a 3D honeycomb system proved to be much harder than I expected.  My first approach was to think about rotation occurring on each of the three axes - just like how we describe rotation of an airplane in terms of X, Y, and Z as pitch, roll, and yaw.  
+It is simplest if we start with the assumption that each color piece has a default starting Orientation, with a root position and Nodes offset from the root in a pre-defined direction.  The image below shows the default orientation for each piece, and these layouts are codified in the `Color` classes in `Kanoodle.Core`
+
+![Kanoodle puzzle game](./img/2021-07-29_17-11-47_264.jpeg)
+
+
+With this default orientation defined, we can define a system of Rotation.  Wrapping my head around how rotation occurs in a 3D honeycomb system proved to be much harder than I expected.  My first approach was to think about rotation occurring on each of the three axes - just like how we describe rotation of an airplane in typical 3D space - in terms of X, Y, and Z as pitch, roll, and yaw.  
 
 ![Kanoodle puzzle game](./img/PitchRollYaw.png)
 
