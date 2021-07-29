@@ -196,6 +196,51 @@ private Location Rotate(Location location)
 }
 ```
 
+### Lean Algebra
+Applying lean is always calculated relative to the X-Z plane, or the front face of the pyramid, and occurs in the positioning order-of-operations prior to transposing onto another plane.  This makes the lean calculation very simple.  If no-lean, return the flat orientation which we are starting with.  If `Lean == true`, then X is unchanged, `Y = 0` always and `Z = offset.Y` always.  Important to note, the coordinates referenced here are the *relative-to-root offset* values, not absolute positional coordinates of the piece placement.
+
+```csharp
+private Location ApplyLean(Location offset)
+{
+     if (Lean)
+     {
+          return new Location { A = offset.A, B = 0, G = offset.B };
+     }
+     else
+     {
+          return offset;
+     }
+}
+```
+
+### Transposing to Relative Plane
+Transposing to a plane is always done from the default position which is relative to the X-Z plane (Plane 0) or the front face of the pyramid.  Therefore, there are two other planes that we can transpose to, 1 and 2 (right face and left face respectively).
+
+Again, this calculation returns the relative offset of a given node relative to the root, not the final placement coordinates.
+
+```csharp
+private Location TransposeToPlane(Location origin)
+{
+     if (Plane == 0)
+     {
+          return origin; // transposition is based on Plane 0, so no change if Plane == 0
+     }
+
+     else if (Plane == 1)
+     {
+          return new Location { X = 5 - (origin.X + origin.Y + origin.Z), Y = origin.X, Z = origin.Z };
+     }
+
+     else if (Plane == 2)
+     {
+          return new Location { X = origin.Y, Y = 5 - (origin.X + origin.Y + origin.Z), Z = origin.Z };
+     }
+
+     throw new Exception("Plane must be between 0 and 2");
+}
+
+```
+
 ## Brute Forcing a Solution
 The approach I took to brute forcing a solution for a given Kanoodle puzzle prompt is the following logical steps:
 
