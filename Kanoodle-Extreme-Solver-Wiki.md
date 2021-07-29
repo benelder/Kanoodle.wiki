@@ -168,6 +168,7 @@ Each of the steps above can be represented as Coordinate Algebra formulas (which
 ## Honeycomb Pyramid Coordinate Algebra
 
 ## Rotation Algebra
+Rotating a piece in the flat X-Y plane assumes you start with the default piece orientation, which is equivalent to `Rotation == 0`.  The algebra for calculating the net effect on a given Node of rotating to a value of 0-5 is as follows:
 
 https://github.com/benelder/Kanoodle/blob/803aba22ba9a010a7a920db6cf25f9ed3a6bc813/Kanoodle.Core/Piece.cs#L126
 ```csharp
