@@ -6,9 +6,9 @@ Kanoodle Extreme, cousin to the original Kanoodle and Kanoodle Genius releases, 
 
 In Kanoodle Extreme, there are three types of puzzle games to choose from:
 
-1. "Sliding" 2D puzzles, which prescribe 5 specific pieces that must be laid out to fill a small 2D space and then incrementally gets harder by adding one piece to the mix and sliding the board out to reveal a slightly larger space to solve.  Each puzzle progresses to 9 total pieces.
-2. 2D puzzles, where a full 12-piece board is prompted with a few starting pieces in place, and you must complete the puzzle by placing the remaining pieces to fill the board.  Games get progressively harder with fewer prompting pieces in place to begin more advanced games.
-3. 3D puzzles, where all 12 pieces are used to build a 6x6x6 pyramid.  Games get progressively harder, with beginner games (level 1) starting with 10 pieces in place, and you must solve the remaining 2 - all the way to level 100 where you may be prompted with 2 pieces in place, and you must successfully place the remaining 10 to complete the pyramid.  3D puzzles are much more difficult, relative to the 2D, because each piece must be oriented in 3 dimensions to interlock with other pieces on different levels of the pyramid.
+1. **2D puzzles**, where a full 12-piece board is prompted with a few starting pieces in place, and you must complete the puzzle by placing the remaining pieces to fill the board.  Games get progressively harder with fewer prompting pieces in place to begin more advanced games.
+2. **"Sliding" 2D puzzles**, which prescribe 5 specific pieces that must be laid out to fill a small 2D space and then incrementally gets harder by adding one piece to the mix and sliding the board out to reveal a slightly larger space to solve.  Each puzzle progresses to 9 total pieces.
+3. **3D puzzles**, where all 12 pieces are used to build a 6x6x6 pyramid.  Games get progressively harder, with beginner games (level 1) starting with 10 pieces in place, and you must solve the remaining 2 - all the way to level 100 where you may be prompted with 2 pieces in place, and you must successfully place the remaining 10 to complete the pyramid.  3D puzzles are much more difficult, relative to the 2D, because each piece must be oriented in 3 dimensions to interlock with other pieces on different levels of the pyramid.
 
 ![Sliding 2D Game](./img/2021-07-29_16-37-32_833.jpeg)
 
@@ -28,11 +28,13 @@ And so, Kanoodle for me went from solving a puzzle, to solving an engineering pr
 
 ## How do you automate solving a 3D puzzle?  
 
-How do you take the first steps toward writing an algorithm to solve ALL the puzzles?  The easiest approach, I figured, would be to brute-force a solution.  Figure out all the possible ways that a given piece can fit on the board, and iteratively add and remove pieces into valid positions until you have a working solution.
+How do you take the first steps toward writing an algorithm to solve ALL the puzzles simultaneously?  The easiest approach, I figured, would be to brute-force a solution.  Figure out all the possible ways that a given piece can fit on the board, and iteratively add and remove pieces into valid positions until you have a working solution. This actually mimics the approach I take when solving the puzzles manually.  I haven't found any form of patterns or heuristics that offer shortcuts to a solution, like _"when this color piece occurs here, then this other color will almost always go there"_.  It just doesn't work that way.  Getting good at solving the 3D puzzles manually is more about mastering the visualization of how pieces _could_ fit together. That enables you to quickly iterate and eliminate possible positions in your mind without taking the time to physically place a piece to see whether or not it will work.
 
-In order to test this approach and attempt to create a "Kanoodle Solver", I would need to define a few important things about the construct of the Game - i.e. the Domain Model.  
+In order to test the automation of this approach and attempt to create a "Kanoodle Solver", I would need to define a few important things about the construct of the Game - i.e. the Domain Model.  
 
-What is the Domain Language that I would use to describe the Kanoodle game?  We have a `Board`, puzzle `Pieces`, each piece is a distinct `Color` and `Shape`.  Pieces may be `Placed()` on the board and can `Rotate()` and have a `Position` on the board.  What does the concept of Position even mean?  The board itself would need some kind of **coordinate system** to define specific points or locations on the board.  Thinking through this a bit more, I quickly realized that I would eventually end up creating a form of pyramid-coordinate system and an associated algebra for how the puzzle pieces can turn, rotate, and orient in three dimensions, and ultimately develop an algorithm for placing, testing `IsInBounds()` fit, `DetectCollisions()` until all pieces are on the board.  It would be quite an undertaking - but in my mind, it seemed feasible and likely (hopefully) to take much less time than solving 50 more puzzles by hand.
+What is the Domain Language that I would use to describe the Kanoodle game?  We have a `Board`, puzzle `Pieces`, each piece is a distinct `Color` and `Shape`.  Pieces may be `Placed()` on the board and have a `Position` on the board.  Pieces can `Rotate()`.  
+
+What does the concept of Position even mean?  The board itself would need some kind of **coordinate system** to define specific points or locations on the board.  Thinking through this a bit more, I quickly realized that I would eventually end up creating a form of pyramid-coordinate system and an associated formulas for how the puzzle pieces can turn, rotate, and orient in three dimensions, and ultimately develop an algorithm for placing, testing `IsInBounds()` fit, `DetectCollisions()` until all pieces are on the board.  It would be quite an undertaking - but in my mind, it seemed feasible and likely (hopefully) to take much less time than solving 50 more puzzles by hand.
 
 And so, the quest to solve _the meta puzzle_ began...
 
@@ -40,26 +42,32 @@ And so, the quest to solve _the meta puzzle_ began...
 
 ## A 3D Pyramid Coordinate System
 
-One of the first things that I needed to define was a coordinate system to describe the various points or "locations" on the pyramid.  The most logical system that I could think of is a simple 3-dimension X, Y, Z system.  Assuming the board is always oriented such that you are always looking at a face of the pyramid (as is the case with the Kanoodle board layout), the X axis runs left-to-right, Y axis runs front-to-back, and the Z axis runs from bottom-to-top of the pyramid.
+One of the first things that I needed to define was a coordinate system to describe the various points or "locations" on the pyramid.  The most logical system that I could think of is a simple 3-dimension X, Y, Z system.  Assuming the board is always oriented such that you are always looking at a face of the pyramid (as is the case with the Kanoodle board layout), the X axis runs left-to-right, Y axis runs front-to-back, and the Z axis runs from base-to-peak of the pyramid.
 
 ![Kanoodle puzzle game](./img/coordinates.PNG)
 
-Locations are described as [X, Y, Z].  Therefore the lower left corner of the pyramid would be represented as [0, 0, 0], lower right would be [5, 0, 0], the rear base is [0, 5, 0], and the tip of the pyramid is [0, 0, 5].  Here are some more examples of how the coordinate system applies to the visual representation of the pyramid used in the Kanoodle Extreme instructions.
+Locations are described as `[X, Y, Z]`.  Therefore the lower left corner of the pyramid would be represented as `[0, 0, 0]`, lower right would be `[5, 0, 0]`, the rear base is `[0, 5, 0]`, and the tip of the pyramid is `[0, 0, 5]`.  Here are some more examples of how the coordinate system applies to the visual representation of the pyramid used in the Kanoodle Extreme instructions.
 
 ![Kanoodle puzzle game](./img/coordinates2.PNG)
 
 ## Defining Pieces
-Pieces can be thought of as molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  In the domain language I used, I refer to these molecules as `Pieces` which are composed of `Nodes`.
+Pieces are like molecules made up of atoms. Each molecule is unique in shape and color.  Some contain four atoms, and others contain five.  In the domain language I used, I refer to these molecules simply as `Pieces` which are composed of `Nodes`.
 
 When we consider how Pieces fit onto the board, we need to define a few things:
 
 ### Piece Shape definition
-In order to place a piece on the board, we need to specify "where" or which location that piece is being placed. Pieces however each have a unique shape, some with four nodes and others with five.  In order to describe the placement or location of a piece on the board, you need to describe the location of each of the nodes.  The simplest way that I could devise for achieving this programmatically, was to use two concepts to define the position of a piece:
+Each piece in the Kanoodle Extreme game has a unique shape consisting of either four or five atoms or Nodes. If you were to describe some of the pieces to someone, you may use language like _"The white piece is shaped like the letter 'V'"_ or _"The gray piece is like a diamond"_.  Describing the shape of a piece programmatically however is not a trivial task. There's really no straight forward way to codify the "V shape" of the White piece.  Depending on how you look at the piece, does does the V point down? or up? or to the right? left?...  The coordinate system of the board unfortunately doesn't offer much help, because we need to define the _shape_ of a piece before we can even consider how it will be placed onto the coordinate system of the board.  
 
-1. the concept of a `RootPosition` for the piece which will represent the location where the piece is placed, and 
+Looking at the pieces as _arrays of nodes_, it seemed like a natural fit to define the shape of the piece as an array of nodes relative locations.  Relative to what? We need a *root node* to serve as an absolute point of reference.  So, therefore the definition of each color piece's shape is achieved by:
+
+1. The notion of a `RootPosition` for the piece, which will represent the location where the piece's root node is placed, and 
 2. a description of the location of the piece's Nodes relative to the Root, which I call the Node's `Offset`.
 
 ![Kanoodle puzzle game](./img/offset.PNG)
+
+## Placing pieces on the board
+
+...
 
 ### Piece rotation and orientation
 
