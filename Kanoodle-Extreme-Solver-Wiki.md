@@ -306,6 +306,12 @@ Based on this approach, here are the total number of unique valid positions for 
 | Purple | 720 |
 
 
+## Final thoughts
+
+Overall, the system of coordinates, piece shape, and placement that I devised here seems to work really well.  I have been able to successfully solve each puzzle that I have attempted from the Kanoodle booklet, and many that I randomly created from scratch.  The time to solve on my c2017 desktop is ~50 seconds for level 95-100 puzzles.  Level 20-40s solve in milliseconds.  
+
+Is this the optimal solution for performance or code brevity, etc.?  Probably not.  If there are simpler, more efficient algorithms or patterns for defining a schema for brute-forcing a solution I would love to hear and learn more.
+
 
 
 
