@@ -15,9 +15,11 @@ In Solver mode, you may select from a list of pre-defined game states to load on
 Once a game state is selected, the starting state of the board is shown, and you have the option to find the first possible solution, or iterate through ALL possible piece positions and record ALL valid solutions of the puzzle.  The latter option can take multiple minutes to complete for some game states.
 
 View of finding a single solution
+
 ![Kanoodle puzzle game](./img/solver_3.PNG)
 
 View of finding ALL possible solutions
+
 ![Kanoodle puzzle game](./img/solver_2.PNG)
 
 ## Piece Browser
@@ -29,18 +31,23 @@ In Browser mode, you may choose a color piece (A-L) to browse through all valid 
 Puzzle Builder is the way to build a game state from scratch with the option to generate code or solve immediately.  Builder mode uses the Piece Browser feature to find the desired position for a piece.  Once found, hit SPACE to save the piece to the board.  Repeat for other color pieces until the desired state is setup.
 
 Placing the first piece
+
 ![Kanoodle puzzle game](./img/builder_1.PNG)
 
 Placing the second piece
+
 ![Kanoodle puzzle game](./img/builder_2.PNG)
 
 Placing the third piece and finalizing the state
+
 ![Kanoodle puzzle game](./img/builder_3.PNG)
 
 Generating code to save the game state in the collection of pre-defined games
+
 ![Kanoodle puzzle game](./img/code_gen_1.PNG)
 
 Solving for the defined game state
+
 ![Kanoodle puzzle game](./img/builder_4.PNG)
 
 ## Piece Info
