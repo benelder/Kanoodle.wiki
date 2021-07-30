@@ -9,5 +9,6 @@ docker run -it --rm kanoodle-image
 
 [Background on development of the Kanoodle Extreme Solver](./Kanoodle-Extreme-Solver-Background)
 
-
-
+### Acknowledgements
+Kanoodle is a registered trademark of [Educational Insights](http://educationalinsights.com) 
+I am in no way affiliated with Educational Insights or any retailer selling Kanoodle. 
