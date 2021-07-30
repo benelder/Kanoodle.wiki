@@ -73,12 +73,12 @@ Looking at the pieces as _arrays of nodes_, it seemed like a natural fit to defi
 
 When we think about how pieces can rotate and be oriented in different ways, we need to define a way to represent that rotation behavior.
 
-It is simplest if we start with the assumption that each color piece has a default starting Orientation, with a root position and Nodes offset from the root in a pre-defined direction.  The image below shows the default orientation for each piece, and these layouts are codified in the `Color` classes in `Kanoodle.Core`
+It is simplest if we start with the assumption that each color piece has a _default starting Orientation_, defined by a root position and Nodes offset from the root in a pre-defined direction.  The image below shows the default orientation for each piece, and these layouts are codified in the `Color` classes in `Kanoodle.Core`.  The left-most node of each piece is the root node.
 
 ![Kanoodle puzzle game](./img/2021-07-29_17-11-47_264.jpeg)
 
 
-With this default orientation defined, we can define a system of Rotation.  Wrapping my head around how rotation occurs in a 3D honeycomb system proved to be much harder than I expected.  My first approach was to think about rotation occurring on each of the three axes - just like how we describe rotation of an airplane in typical 3D space - in terms of X, Y, and Z as pitch, roll, and yaw.  
+With this default orientation defined, we can define a system of Rotation.  Wrapping my head around how rotation occurs in a 3D honeycomb system proved to be much harder than I expected.  My first approach was to think about rotation occurring on each of the three axes - just like how we describe rotation of an airplane in typical 3D space - in terms of X axis rotation (pitch), Y axis rotation (roll), and Z axis rotation (yaw).  
 
 ![Kanoodle puzzle game](./img/PitchRollYaw.png)
 
@@ -94,13 +94,13 @@ Another view of the same placement shows that the Gray nodes are sitting directl
 
 ![Kanoodle puzzle game](./img/2021-07-28_14-02-32_071.jpeg)
 
-Leaning the Gray piece in the opposite direction, parallel to the right face of the pyramid, leads to a valid placment and you can see how the Orange piece is able to fit nicely (validly) in the space provided.
+Leaning the Gray piece in the opposite direction, parallel to the right face of the pyramid, leads to a valid placement and you can see how the Orange piece is able to fit nicely (validly) in the space provided.
 
 ![Kanoodle puzzle game](./img/2021-07-28_14-05-41_173.jpeg)
 
 Another view of the Orange piece placement shows that the nodes fit _in between_ the light-blue nodes on the level below.
 
-This required me to go back to the drawing board to redefine a new model for how pieces may rotate for orientation on the board.  I blocked out of my mind any notion of axes of rotation, and tried to look at the problem from a clean slate.  How is it that there are some valid rotations, and some invalid?
+A construct of rotating along the X, Y, and Z axis unfortunately would not work. This required me to go back to the drawing board to search for a new model to represent rotation behavior.  I blocked out of my mind any notion of axes of rotation, and tried to look at the problem from a clean slate.  How is it that there are some valid rotations, and some invalid?
 
 Eventually, I noticed a couple things:
 
