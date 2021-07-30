@@ -108,22 +108,22 @@ Eventually, I noticed a couple things:
 2. When I tilt a flat piece up into a leaning position - sometimes, it is a valid orientation, and sometimes when I lean the piece in the opposite direction, it is invalid - as we saw with the example of the Gray piece above.
 3. The valid orientations were always leaning parallel with the nearest face of the pyramid.
 
-Which logically made sense! The reason point #1 above is true is because flat pieces are always parallel with the bottom face of the pyramid.  If I transpose that same piece to any of the three other faces (or simply rotate the entire pyramid) I can perform the same valid rotation of the piece.  The concept of leaning is simply orienting the piece to be parallel to a given face of the pyramid.
+Which logically made sense! #1 and #3 are related.  The reason point #1 above is true is because flat pieces are always parallel with the bottom face of the pyramid.  If I transpose that same piece to any of the three other faces (or simply rotate the entire pyramid) I can perform the same valid rotation of the piece.  The concept of leaning is simply orienting the piece to be parallel to a given face of the pyramid.
 
 Therefore, I decided to redefine the model for piece positioning in terms of 
 
-1. A default orientation of a given color piece, which is defined by a root node and a pre-defined layout of nodes offset from the root to define Shape
+1. A default orientation of a given color piece, which is defined by a root node and an array of nodes offset from the root to define Shape
 2. Placement of the root node onto a location on the board defined by the coordinate system
 3. A concept of Rotation along a single planar dimension (i.e. flat rotation) to define different possible orientations of the starting position.  In the Rool/Pitch/Yaw paradigm, the type of rotation I am describing is Yaw
-4. Transposing the rotated piece onto one of the four planes of the pyramid
-5. Describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
+4. Describing whether the piece is oriented parallel to the plane or not (i.e. is it leaning relative to the side of the pyramid)
+5. Transposing the rotated piece onto one of the four faces (or planes) of the pyramid
 
 ## A System for Piece Placement
-Placing a piece on the board is simply the concept of defining where the root node of a given piece resides.
+We've already covered the default orientation of each color piece above.  Moving to #2 in our sequence of placement operations, we need to place the piece on the board lying flat (i.e. parallel to the X-Y face).  Note this could be at any level of the pyramid, so long as the piece is lying flat.
 
 ![Kanoodle puzzle game](./img/actual.PNG)
 
-In the image above, the Yellow piece has been positioned with the root node sitting at [1,0,0].  Therefore, the location of each node in the Yellow piece can be calculated using some simple coordinate algebra.
+In the image above, the Yellow piece has been positioned with the root node sitting at [1,0,0]. Therefore, the location of each node in the Yellow piece can be calculated using some simple coordinate algebra.
 
 ```
 [Actual Node Position] = [Root Node Position] + [Node offset from Root]
@@ -150,6 +150,7 @@ Assigning a relative plane solves the problem of rotating along multiple axes.  
 
 ### Lean
 The concept of Lean is a binary condition of whether the piece is lying parallel to the base of the pyramid, or if the piece is tilted up parallel to the relative Plane.  Lean is always performed relative to the X axis, which should align the piece parallel to the front face of the pyramid. If `Lean == true`, then the piece is rotated by keeping the root node and any other nodes on the same row in place and rotating the remaining pieces up to a parallel alignment with the face of the pyramid.
+
 
 ### Order of Operations
 To place a piece on the board, the following sequence of steps are performed
@@ -209,16 +210,16 @@ private Location Rotate(Location location)
          return new Location { X = -location.Y, Y = location.X + location.Y, Z = location.Z };
 
      if (Rotation == 2)
-         return new Location { X = -(location.X + location.Y + location.Z), Y = location.X, Z = location.Z };
+         return new Location { X = -(location.X + location.Y), Y = location.X, Z = location.Z };
 
      if (Rotation == 3)
-         return new Location { X = -location.X, Y = -(location.Y + location.Z), Z = location.Z };
+         return new Location { X = -location.X, Y = -(location.Y), Z = location.Z };
 
      if (Rotation == 4)
-         return new Location { X = location.Y, Y = -(location.X + location.Y + location.Z), Z = location.Z };
+         return new Location { X = location.Y, Y = -(location.X + location.Y), Z = location.Z };
 
      if (Rotation == 5)
-         return new Location { X = location.X + location.Y, Y = -(location.X + location.Z), Z = location.Z };
+         return new Location { X = location.X + location.Y, Y = -(location.X), Z = location.Z };
 
      throw new Exception("invalid Rotation");
 }
@@ -232,7 +233,7 @@ private Location ApplyLean(Location offset)
 {
      if (Lean)
      {
-          return new Location { A = offset.A, B = 0, G = offset.B };
+          return new Location { X = offset.X, Y = 0, Z = offset.Y };
      }
      else
      {
@@ -288,29 +289,21 @@ There will certainly be many duplications of the same absolute position for a gi
 
 Based on this approach, here are the total number of unique valid positions for each color:
 
-Lime 336
 
-Yellow 480
-
-Dark Blue 96
-
-Light Blue 336
-
-Red 360
-
-Pink 168
-
-Green 480
-
-White 288
-
-Orange 480
-
-Peach 240
-
-Gray 240
-
-Purple 720
+| Color | Total Positions |
+| --- | --- |
+| Lime | 336 |
+| Yellow | 480 |
+| Dark Blue | 96 |
+| Light Blue | 336 |
+| Red | 360 |
+| Pink | 168 |
+| Green | 480 |
+| White | 288 |
+| Orange | 480 |
+| Peach | 240 |
+| Gray | 240 |
+| Purple | 720 |
 
 
 
