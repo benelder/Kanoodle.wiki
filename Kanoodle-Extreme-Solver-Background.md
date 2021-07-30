@@ -305,10 +305,15 @@ Based on this approach, here are the total number of unique valid positions for 
 | Gray | 240 |
 | Purple | 720 |
 
+Explore the Kanoodle Solver Wiki features and capabilities here
+
+[Walkthrough of Kanoodle Extreme Console App Functionality](./Kanoodle-Extreme-Solver-User-Guide)
 
 ## Final thoughts
 
 Overall, the system of coordinates, piece shape, and placement that I devised here seems to work really well.  I have been able to successfully solve each puzzle that I have attempted from the Kanoodle booklet, and many that I randomly created from scratch.  The time to solve on my c2017 desktop is ~50 seconds for level 95-100 puzzles.  Level 20-40s solve in milliseconds.  
+
+Is this code base the optimal solution for performance or code brevity, etc.?  Probably not.  If there are simpler, more efficient algorithms or patterns for defining a schema for brute-forcing a solution I would love to hear and learn more.
 
 Notes from the hours at breakfast table breaking down the domain model and coordinate algebra behind the Kanoodle Solver algorithms
 
@@ -316,7 +321,7 @@ Notes from the hours at breakfast table breaking down the domain model and coord
 
 ![3D puzzle game](./img/2021-07-30_15-23-24_516.jpeg)
 
-Is this the optimal solution for performance or code brevity, etc.?  Probably not.  If there are simpler, more efficient algorithms or patterns for defining a schema for brute-forcing a solution I would love to hear and learn more.
+
 
 
 
