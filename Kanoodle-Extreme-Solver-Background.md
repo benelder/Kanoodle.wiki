@@ -197,31 +197,28 @@ Each of the steps above can be represented as Coordinate Algebra formulas (which
 The following functions are part of the `Piece.cs` class. Check here for the latest code - https://github.com/benelder/Kanoodle/blob/master/Kanoodle.Core/Piece.cs
 
 ### Rotation Algebra
-Rotating a piece in the flat X-Y plane assumes you start with the default piece orientation, which is equivalent to `Rotation == 0`.  The algebra for calculating the net effect on a given Node of rotating to a value of 0-5 is as follows:
+Rotating a piece in the flat X-Y plane assumes you start with the default piece orientation, which is equivalent to `Rotation == 0`.  The algorithm for calculating the net effect on a given Node of rotating is as follows:
 
 
 ```csharp
 private Location Rotate(Location location) 
 {
+     // rotation is performed first, in the order of placement operations
+     // location input is the Node offset, relative to Root
      if (Rotation == 0)
          return location;
 
-     if (Rotation == 1)
-         return new Location { X = -location.Y, Y = location.X + location.Y, Z = location.Z };
+     if (Rotation > 5)
+         throw new Exception("Invalid rotation");
 
-     if (Rotation == 2)
-         return new Location { X = -(location.X + location.Y), Y = location.X, Z = location.Z };
+     var toRet = new Location(location.X, location.Y, location.Z);
 
-     if (Rotation == 3)
-         return new Location { X = -location.X, Y = -(location.Y), Z = location.Z };
+     for (int i = 0; i < Rotation; i++)
+     {
+          toRet = new Location(-toRet.Y, toRet.X + toRet.Y, toRet.Z);
+     }
 
-     if (Rotation == 4)
-         return new Location { X = location.Y, Y = -(location.X + location.Y), Z = location.Z };
-
-     if (Rotation == 5)
-         return new Location { X = location.X + location.Y, Y = -(location.X), Z = location.Z };
-
-     throw new Exception("invalid Rotation");
+     return toRet;
 }
 ```
 
