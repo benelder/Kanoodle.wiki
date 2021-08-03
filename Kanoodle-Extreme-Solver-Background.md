@@ -143,6 +143,17 @@ I defined Rotation as the counter-clockwise turn of a piece on the flat plane, i
 
 The five images above depict the five rotation positions of the Gray piece, the sixth rotation returning the piece to the original position.
 
+### Missing Positions
+Even after accounting for all 6 rotation positions for a given piece, there are still some valid positions on the board that are left unaccounted for.  This is due to the fact that the default starting orientation will never rotate to a position that matches it's mirror along the X-Axis.  This example with the Orange piece will help explain.
+
+![Kanoodle puzzle game](./img/2021-08-03_09-29-16_807.jpeg)
+
+The image above shows the Orange piece in the default orientation.  Remember, the Root node is the left-most node.  In this example the piece's `RootLocation` is `[0,2,0]` but that is insignificant for this example.  Now, if you rotate this piece counter-clockwise, around the root location, you can imagine how the "arm" of the Orange piece will rotate around and eventually end up back in the same starting position - just like with the example of the Gray piece above.  But, notice that in this Root position, and rotating in that manner, you would never be able to match the position below, which also shares the same Root position.
+
+![Kanoodle puzzle game](./img/2021-08-03_09-29-25_489.jpeg)
+
+Notice that this position is simply the mirror image of the orientation above, mirrored along the X-Axis. We need to account for this orientation of the piece at each root location, and to do so we have a boolean property on the `Piece.cs` class called `MirrorX`.  If `true` the default starting orientation of the piece is flipped along the X-Axis prior to any Rotation or Lean.
+
 ### Relative Plane
 Assigning a relative plane solves the problem of rotating along multiple axes.  If we specify that a piece is placed relative to one of the pyramid faces, it implies a roll or pitch of the piece such that it is always sitting parallel to that face.  This will always result in a valid "lean" of the piece, stacking the Atoms in the proper pyramid structure.
 
@@ -156,6 +167,7 @@ The concept of Lean is a binary condition of whether the piece is lying parallel
 To place a piece on the board, the following sequence of steps are performed
 
 1. Start with the default starting layout for a given shape and set the location of the root node
+2. Apply the Mirror orientation along the X-Axis
 2. Apply Rotation to rotate the shape relative to the root node in the flat/base plane
 3. Apply Lean to tilt the shape up from the flat position to the leaning position, relative to Plane 0 (the front face of the pyramid).
 4. Transpose the shape onto the relative plane
@@ -279,6 +291,7 @@ Step 1 above is accomplished by looping through..
  - for all possible root positions
   - for all possible rotations
    - for each plane
+   - for both Mirrored and Default orientations
     - for both Leaning and Not-Leaning...
 record the absolute position of the resulting location of the piece.
 
@@ -301,6 +314,12 @@ Based on this approach, here are the total number of unique valid positions for 
 | Peach | 240 |
 | Gray | 240 |
 | Purple | 720 |
+
+With this inventory of all possible valid positions for each color piece, we can now build an algorithm to recursively add a color piece to the board, test if it's a valid fit both within bounds and not colliding with other pieces.  The logic is basically this:
+
+For each Color that has not been placed on the board, start with a color and place its first valid position on the board.  If the fit is valid, we can continue by repeating the same step again with the next unplaced Color piece.  If it is invalid, we move to the next possible position for the Color and try again.  If we make it through all positions for a given Color and are unsuccessful at finding a valid fit, we know that the puzzle can't be solved in the current state, so we need to go back and remove the last piece that was placed and try a different position for that piece.. and repeat until either all pieces are placed, OR until we have unsuccessfully tried all possible positions for the first color - in which case, the puzzle has no valid solution.
+
+This approach is able to solve all 100 Kanoodle 3D puzzles, plus many others that I have created at random during testing!
 
 Explore the Kanoodle Solver Wiki features and capabilities here
 
