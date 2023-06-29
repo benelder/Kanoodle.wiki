@@ -14,29 +14,7 @@ In Kanoodle Extreme, there are three types of puzzle games to choose from:
 
 ![2D Game](./img/2021-07-29_16-38-31_875.jpeg)
 
-## Background on why I undertook this project
-
-In June of 2020 my son Will received Kanoodle Extreme as a birthday gift.  We love playing games as a family, and Will especially likes fast paced interactive games that we can all play together.  He tinkered with the Kanoodle puzzles for a few days, but seemed to quickly lose interest as the puzzles became increasingly difficult (and frustrating), and probably due to the individual nature of the game.  The pieces and board sat on our kitchen table for days, unused, and at some point over the summer I decided, rather than spend my breakfast time thumbing through news and social media on my phone, I would start at the very beginning of the puzzle book and work my way through the increasingly difficult 2D puzzles. Mind you, this was during the peak of the pandemic, and I was working fully remote, so what would normally be the morning commute hours offered me the time to become consumed in the puzzles before I started (and admittedly, sometimes during) the work day.
-
 ![Kanoodle puzzle game](./img/2021-07-27_15-12-22_912.jpeg)
-
-After a few weeks, I had successfully completed _ALL_ of the 2D and sliding 2D puzzles.  With some trepidation, I decided to proceed on to the 3D pyramid puzzles.  I worked my way through 3D puzzles 1-10 probably in a single morning. At these early levels, the majority of the pyramid is built for you and you must place the remaining two or three pieces to complete the puzzle.  Levels 11-20 became a bit more difficult as you have four or five pieces to place in order to complete the pyramid, which means the combination of possible piece arrangements is growing.  Progressing into the 20s and 30s things got much more challenging, and I was finding that it would take me 15-20m to solve one puzzle.  By the time I hit the mid 40s levels, I was failing to solve the puzzles during breakfast in the morning, and would have to leave the partially solved puzzle on the table and obsess over it until my lunch break, or breakfast the next day.
-
-I had successfully solved about half of the 100 3D puzzle prompts provided in the game booklet.  However, I realized that the time it was taking me to solve each individual puzzle in the 45-50 range was becoming unsustainable - and knowing my own obsessive personality, this would become a huge time sink and unhealthy added source of stress if I were committed to finishing the remaining 50 3D puzzles.  I know myself well enough to admit that when I set my mind to a challenge, I will obsess over it until it is complete.  This unfinished set of puzzles unfortunately was going to take much more time than I had available - and that assumes I would even be able to work out the solutions to some of the most complex levels.  And that's when the engineer inside kicked in - **I needed to solve all the puzzles... _at the same time_**.  _IF_ I could find a way to solve the **"meta" puzzle**, I then would have the solution to every one of the remaining 50 puzzles in the Kanoodle book, plus ANY possible puzzle prompt that could be devised even beyond the 100 provided prompts.
-
-And so, Kanoodle for me went from solving a puzzle, to solving an engineering problem.
-
-## How do you automate solving a 3D puzzle?  
-
-How do you take the first steps toward writing an algorithm to solve ALL the puzzles simultaneously?  The easiest approach, I figured, would be to brute-force a solution.  Figure out all the possible ways that a given piece can fit on the board, and iteratively add and remove pieces into valid positions until you have a working solution. This actually mimics the approach I take when solving the puzzles manually.  I haven't found any form of patterns or heuristics that offer shortcuts to a solution, like _"when this color piece occurs here, then this other color will almost always go there"_.  It just doesn't work that way.  Getting good at solving the 3D puzzles manually is more about mastering the visualization of how pieces _could_ fit together. That enables you to quickly iterate and eliminate possible positions in your mind without taking the time to physically place a piece to see whether or not it will work.
-
-In order to test the automation of this approach and attempt to create a "Kanoodle Solver", I would need to define a few important things about the construct of the Game - i.e. the Domain Model.  
-
-What is the Domain Language that I would use to describe the Kanoodle game?  We have a `Board`, puzzle `Pieces`, each piece is a distinct `Color` and `Shape`.  Pieces may be `Placed()` on the board and have a `Position` on the board.  Pieces can `Rotate()`.  
-
-What does the concept of Position even mean?  The board itself would need some kind of **coordinate system** to define specific points or locations on the board.  Thinking through this a bit more, I quickly realized that I would eventually end up creating a form of pyramid-coordinate system and an associated formulas for how the puzzle pieces can turn, rotate, and orient in three dimensions, and ultimately develop an algorithm for placing, testing `IsInBounds()` fit, `DetectCollisions()` until all pieces are on the board.  It would be quite an undertaking - but in my mind, it seemed feasible and likely (hopefully) to take much less time than solving 50 more puzzles by hand.
-
-And so, the quest to solve _the meta puzzle_ began...
 
 ![Kanoodle puzzle game](./img/2021-07-27_15-17-39_371.jpeg)
 
